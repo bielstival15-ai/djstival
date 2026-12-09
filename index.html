@@ -51,7 +51,7 @@ button{font:inherit;color:inherit}
 .hero{position:relative;height:min(88svh,780px);min-height:560px;margin-top:-60px;overflow:hidden;isolation:isolate;background:radial-gradient(70% 55% at 55% 32%,#0b0b5e,transparent 72%),radial-gradient(60% 40% at 0% 90%,#05052a,transparent 70%),var(--bg)}
 .hero__sym{position:absolute;z-index:-2;left:50%;top:9%;width:120%;margin-left:-60%;opacity:.13;animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero__dj{position:absolute;z-index:-1;left:0;right:0;bottom:23%;margin:0 auto;height:66%;aspect-ratio:933/1400;object-fit:contain;-webkit-mask:linear-gradient(0deg,transparent,#000 30%);mask:linear-gradient(0deg,transparent,#000 30%);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.hero__dj{position:absolute;z-index:-1;left:0;right:0;bottom:23%;margin:0 auto;height:66%;aspect-ratio:1200/1650;object-fit:contain;-webkit-mask:linear-gradient(0deg,transparent,#000 30%);mask:linear-gradient(0deg,transparent,#000 30%);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
 .hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:45%;background:linear-gradient(0deg,var(--bg) 35%,transparent)}
 .hero__in{position:absolute;left:18px;right:18px;bottom:22px;animation:rise 1.2s .25s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
@@ -77,7 +77,7 @@ button{font:inherit;color:inherit}
 
 /* sobre */
 .bio{padding:18px}
-.bio__top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.bio__main{display:flex;gap:16px;align-items:stretch;margin-bottom:14px}.bio__strip{flex:0 0 42%;width:42%;min-height:260px;border-radius:16px;object-fit:cover;object-position:82% 25%;border:1px solid var(--uv2)}.bio__txt{flex:1;min-width:0}.bio__top{margin-bottom:12px}.bio__txt p{margin:0}
 .bio__top img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center 30%;border:2px solid var(--uv2)}
 .bio__top b{display:block;font:900 26px/1 var(--bsd);text-transform:uppercase}
 .bio__top span{font-size:13px;color:var(--mut)}
@@ -90,7 +90,7 @@ button{font:inherit;color:inherit}
 .tog i{font-style:normal;transition:transform .3s}.bio.open .tog i{transform:rotate(180deg)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .facts div{padding:12px 10px;border-radius:14px;background:var(--uv);border:1px solid #14148a88;text-align:center}
-.facts b{display:block;font:900 24px/1 var(--bsd);white-space:nowrap}
+.facts b{display:block;font:900 24px/1 var(--bsd);white-space:nowrap}.facts b.lg{white-space:normal;font-size:20px;line-height:1.02}.facts b.xl{white-space:normal;font-size:clamp(14px,4.4vw,18px);line-height:1.05}.facts div{display:flex;flex-direction:column;justify-content:center}
 .facts span{display:block;font-size:11px;line-height:1.3;color:#b9b9dd;margin-top:4px}
 
 /* carrosséis */
@@ -287,13 +287,13 @@ footer .wmk{width:60%;margin:0 auto 10px;opacity:.9}
 <main>
 <section class="hero" id="home">
     <img class="hero__sym" src="img/simbolo.png" alt="" aria-hidden="true">
-  <img class="hero__dj" src="img/cutout.webp" alt="DJ Stival de óculos escuros e fones de ouvido" fetchpriority="high">
+  <img class="hero__dj" src="img/cutout-101.webp" alt="DJ Stival de óculos escuros, braços cruzados e fones no pescoço" fetchpriority="high">
   <div class="hero__in">
     <span class="chip" id="heroChip"></span>
     <h1 class="wmk" aria-label="STIVAL"></h1>
     <p id="heroFrase"></p>
     <div class="cta one">
-      <button class="btn fill press" id="heroPlay"><svg class="pi"><use href="#i-pl"/></svg><span>Ouvir Set</span></button>
+      <button class="btn fill press" id="heroPlay"><svg class="pi"><use href="#i-pl"/></svg><span>OUÇA AGORA</span></button>
     </div>
     <div class="soc" id="heroSoc"></div>
   </div>
@@ -312,7 +312,7 @@ footer .wmk{width:60%;margin:0 auto 10px;opacity:.9}
 
 <section class="sec" id="sets">
   <h2>Ouça agora</h2>
-  <p class="lead">Escolha um set. O primeiro toca aqui mesmo, os outros abrem no SoundCloud ou no YouTube.</p>
+  <p class="lead">Escolha um set. O primeiro toca aqui mesmo, o outro abre no SoundCloud.</p>
   <div class="chips" id="chips" role="tablist"></div>
   <div class="slist" id="slist"></div>
 </section>
@@ -329,7 +329,7 @@ footer .wmk{width:60%;margin:0 auto 10px;opacity:.9}
 
 <section class="sec" id="kit">
   <span class="eyebrow">Para contratantes</span>
-  <h2>Fotos e logo</h2>
+  <h2>Press kit</h2>
   <a class="card kit rv press" id="kitLink" href="#">
     <div class="kit__prev" id="kitPrev"></div>
     <b>Baixe o material do artista</b>
@@ -370,7 +370,7 @@ footer .wmk{width:60%;margin:0 auto 10px;opacity:.9}
   <a href="#sets" data-s="sets"><svg><use href="#i-music"/></svg>Sets</a>
   <a href="#videos" data-s="videos"><svg><use href="#i-play"/></svg>Vídeos</a>
   <a href="#agenda" data-s="agenda"><svg><use href="#i-cal"/></svg>Agenda</a>
-  <a href="#kit" data-s="kit"><svg><use href="#i-dl"/></svg>Fotos e logo</a>
+  <a href="#kit" data-s="kit"><svg><use href="#i-dl"/></svg>Press kit</a>
   <a href="#contato" data-s="contato"><svg><use href="#i-wa"/></svg>Contato</a>
   <a class="btn fill press" id="navHire" href="#contato">Contratar</a>
 </div></nav>
@@ -405,18 +405,19 @@ if(S.fotoFinal)$('#fimPh').src=S.fotoFinal;
 $('#foot').textContent='© '+new Date().getFullYear()+' STIVAL · '+(S.nomeCompleto||'');
 $('#heroSoc').innerHTML=[[WA,'wa','WhatsApp'],[IG,'ig','Instagram'],[YT,'yt','YouTube'],[S.soundcloud,'sc','SoundCloud']].map(([u,i,l])=>`<a class="press" href="${esc(u)}" aria-label="${l}">${icn(i)}</a>`).join('');
 {const [b0,...bR]=S.bio||[];
- $('#bio').innerHTML=`<div class="bio__top"><img src="${esc(S.bioFoto)}" alt="${esc(S.nomeCompleto)}"><div><b>${esc(S.nomeCompleto)}</b><span>${esc(S.bioSubtitulo)}</span></div></div><p>${rich(b0)}</p>`
+ $('#bio').innerHTML=`<div class="bio__main"><img class="bio__strip" src="${esc(S.bioFoto)}" alt="${esc(S.nomeCompleto)}" loading="lazy"><div class="bio__txt"><div class="bio__top"><b>${esc(S.nomeCompleto)}</b>${S.bioSubtitulo?`<span>${esc(S.bioSubtitulo)}</span>`:''}</div><p>${rich(b0)}</p></div></div>`
   +(bR.length?`<div class="more"><div>${bR.map(p=>`<p>${rich(p)}</p>`).join('')}</div></div><button class="tog" id="tog" aria-expanded="false">Ler biografia completa <i>⌄</i></button>`:'')
-  +`<div class="facts">${(S.numeros||[]).map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`;}
-{const hoje=new Date();hoje.setHours(0,0,0,0);const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  +`<div class="facts">${(S.numeros||[]).map(([a,b])=>`<div><b${String(a).length>14?' class="xl"':String(a).length>7?' class="lg"':''}>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`;}
+if(S.mostrarAgenda===false){$('#agenda').remove();document.querySelectorAll('[href="#agenda"]').forEach(a=>a.remove())}else{const hoje=new Date();hoje.setHours(0,0,0,0);const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
  const ag=(S.agenda||[]).filter(e=>e&&e.data&&new Date(e.data+'T23:59')>=hoje).sort((a,b)=>a.data<b.data?-1:1);
  $('#agendaBox').innerHTML=ag.length
   ?`<div class="dates">${ag.map(e=>{const d=new Date(e.data+'T12:00');return `<div class="card dt rv"><div class="dt__d"><b>${String(d.getDate()).padStart(2,'0')}</b><span>${MES[d.getMonth()]}</span></div><div class="dt__t"><b>${esc(e.festa)}</b><small>${esc(e.cidade)}</small></div>${e.link?`<a class="go press" href="${esc(e.link)}">Ingressos ↗</a>`:''}</div>`}).join('')}</div><a class="btn fill press big" href="${WA}">Contratar</a>`
   :`<div class="card tour rv"><h3>Em breve</h3><p>As datas são anunciadas primeiro no Instagram. Quer o STIVAL na sua festa ou festival?</p><div class="cta"><a class="btn fill press" href="${WA}">Contratar</a><a class="btn press" href="${IG}">Instagram</a></div></div>`;}
-$('#kitLink').href=S.pastaMaterial||'#';$('#kitPrev').innerHTML=(S.fotosMaterial||[]).slice(0,3).map(f=>`<img src="${esc(f)}" alt="" loading="lazy">`).join('');
-$('#clist').innerHTML=[[WA,'wa','WhatsApp',S.whatsappTexto],[IG,'ig','Instagram','@'+S.instagram],[YT,'yt','YouTube','@'+S.youtube],[S.soundcloud,'sc','SoundCloud','sets completos']]
-  .map(([u,i,t,x])=>`<a class="card row rv press" href="${esc(u)}"><div class="l"><span class="ic">${icn(i)}</span><div><b>${t}</b><small>${esc(x)}</small></div></div><span class="ar">↗</span></a>`).join('')
-  +`<button class="card row rv press mrow" id="mailRow" aria-haspopup="dialog"><div class="l"><span class="ic">${icn('mail')}</span><div><b>E-mail</b><small>${esc(S.email)}</small></div></div><span class="ar">↗</span></button>`;
+$('#kitLink').href=S.pastaMaterial||'#';$('#kitPrev').innerHTML=(S.fotosMaterial||[]).slice(0,3).map(f=>String(f).toUpperCase()==='LOGO'?`<span class="kit__logo"><img src="img/simbolo.png" alt=""><span class="wmk"></span></span>`:`<img src="${esc(f)}" alt="" loading="lazy">`).join('');
+{const ln=([u,i,t,x])=>`<a class="card row rv press" href="${esc(u)}"><div class="l"><span class="ic">${icn(i)}</span><div><b>${t}</b><small>${esc(x)}</small></div></div><span class="ar">↗</span></a>`;
+ $('#clist').innerHTML=ln([WA,'wa','WhatsApp',S.whatsappTexto])
+  +`<button class="card row rv press mrow" id="mailRow" aria-haspopup="dialog"><div class="l"><span class="ic">${icn('mail')}</span><div><b>E-mail</b><small>${esc(S.email)}</small></div></div><span class="ar">↗</span></button>`
+  +[[IG,'ig','Instagram','@'+S.instagram],[YT,'yt','YouTube','@'+S.youtube],[S.soundcloud,'sc','SoundCloud','sets completos']].map(ln).join('');}
 {const em=encodeURIComponent(S.email||''),sub=encodeURIComponent(S.assuntoEmail||'');$('#mailSmall').textContent=S.email||'';
  $('#mailOpts').innerHTML=[[`https://mail.google.com/mail/?view=cm&fs=1&to=${em}&su=${sub}`,'#ea4335','G','Gmail'],[`https://outlook.live.com/mail/0/deeplink/compose?to=${em}&subject=${sub}`,'#0a64d6','O','Outlook / Hotmail'],[`https://compose.mail.yahoo.com/?to=${em}&subject=${sub}`,'#6001d2','Y','Yahoo Mail'],[`mailto:${S.email}?subject=${sub}`,'#2a2a40',icn('mail'),'App de e-mail do celular']]
   .map(([u,c,l,t])=>`<a class="sopt press" href="${esc(u)}"><span class="dot" style="background:${c}">${l}</span>${t}</a>`).join('');}
@@ -499,7 +500,7 @@ const au=new SegPlayer('media/set/',[45.0, 180.001, 180.001, 180.001, 180.001, 1
 /* player do set */
 const mini=$('#mini'),pp=$('#pp'),sp=$('#setPlay'),hp=$('#heroPlay'),app=$('#app');
 const ico=on=>`<svg class="pi"><use href="#i-${on?'pa':'pl'}"/></svg>`;
-const sync=()=>{const on=!au.paused;sp.innerHTML=ico(on);pp.innerHTML=ico(on);sp.classList.toggle('is-on',on);pp.classList.toggle('is-on',on);hp.innerHTML=ico(on)+`<span>${on?'Pausar':'Ouvir Set'}</span>`;pp.setAttribute('aria-label',on?'Pausar':'Tocar')};
+const sync=()=>{const on=!au.paused;sp.innerHTML=ico(on);pp.innerHTML=ico(on);sp.classList.toggle('is-on',on);pp.classList.toggle('is-on',on);hp.innerHTML=ico(on)+`<span>${on?'PAUSAR':'OUÇA AGORA'}</span>`;pp.setAttribute('aria-label',on?'Pausar':'Tocar')};
 let at;const miniT=$('#miniT'),alt=$('#miniAlt');
 const loading=on=>{miniT.textContent=on?'Carregando o set…':LOC.titulo};
 const toggle=()=>{mini.classList.add('on');app.classList.add('playing');
